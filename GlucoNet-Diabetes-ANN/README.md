@@ -6,7 +6,7 @@ This is **not a diagnostic tool**. The output is a probability from one historic
 
 **Course:** 21CSE326T Artificial Neural Networks  
 **Programme:** B.Tech. CSE (AIML), SRM Institute of Science and Technology, Tiruchirappalli  
-**Authors:** Shanmugapriyan J (RA2411026050011) · Deepak V F (RA2411026050015)
+**Authors:** Shanmugapriyan J (RA2411026050011) · Deepak VF (RA2411026050015)
 
 ## What to show in a viva
 

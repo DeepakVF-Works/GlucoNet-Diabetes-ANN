@@ -8,7 +8,7 @@ This tool is for **education and examination only**. It is not a medical device 
 |---|---|
 | **Course** | 21CSE326T Artificial Neural Networks |
 | **Programme** | B.Tech. CSE (AIML), SRM Institute of Science and Technology, Tiruchirappalli |
-| **Team** | Shanmugapriyan J (RA2411026050011), Deepak V F (RA2411026050015) |
+| **Team** | Shanmugapriyan J (RA2411026050011), Deepak VF (RA2411026050015) |
 
 ## Objective
 
