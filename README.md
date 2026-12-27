@@ -16,9 +16,9 @@ Predict the probability that a record belongs to the diabetic class (`Outcome = 
 
 ## Dataset
 
-[Pima Indians Diabetes Database](data/pima_indians_diabetes.csv) (NIDDK; UCI extract). 768 examinations of adult women, age 21+, Pima heritage. Target: WHO diabetes criteria from the original study (`0` = no diabetes, `1` = diabetes). Class split is about 65 : 35, so always predicting the majority class already scores accuracy **0.651**.
+[Pima Indians Diabetes Database](GlucoNet-Diabetes-ANN/data/pima_indians_diabetes.csv) (NIDDK; UCI extract). 768 examinations of adult women, age 21+, Pima heritage. Target: WHO diabetes criteria from the original study (`0` = no diabetes, `1` = diabetes). Class split is about 65 : 35, so always predicting the majority class already scores accuracy **0.651**.
 
-Zeros are missing-value codes for glucose, blood pressure, skinfold, insulin, and BMI. **Pregnancies = 0 is a real value** (never pregnant) and is left unchanged. Details: [`data/README.md`](data/README.md).
+Zeros are missing-value codes for glucose, blood pressure, skinfold, insulin, and BMI. **Pregnancies = 0 is a real value** (never pregnant) and is left unchanged. Details: [`data/README.md`](GlucoNet-Diabetes-ANN/data/README.md).
 
 ## Method
 
@@ -30,7 +30,7 @@ Every model uses the same stratified folds and the same pipeline, fitted on the 
 4. Optional random oversampling of the minority class (training fold only; idle at prediction time).
 5. Classifier.
 
-**Proposed network** (`MLPClassifier` in [`src/diabetes_prediction/train.py`](src/diabetes_prediction/train.py)):
+**Proposed network** (`MLPClassifier` in [`src/diabetes_prediction/train.py`](GlucoNet-Diabetes-ANN/src/diabetes_prediction/train.py)):
 
 - Input layer: 8 biomarkers
 - Hidden layer 1: 16 units, ReLU
@@ -40,7 +40,7 @@ Every model uses the same stratified folds and the same pipeline, fitted on the 
 
 Baselines on the same folds: dummy (majority class), logistic regression, random forest.
 
-The fitted pipeline used by the website is [`final_report/results/proposed_mlp_pipeline.joblib`](final_report/results/proposed_mlp_pipeline.joblib) (steps: `zero_as_missing → impute → scale → resample → clf`).
+The fitted pipeline used by the website is [`final_report/results/proposed_mlp_pipeline.joblib`](GlucoNet-Diabetes-ANN/final_report/results/proposed_mlp_pipeline.joblib) (steps: `zero_as_missing → impute → scale → resample → clf`).
 
 ## Results
 
@@ -61,14 +61,14 @@ Permutation importance (drop in hold-out ROC-AUC): glucose **0.120**, then age *
 
 | Item | Location |
 |------|----------|
-| Source (load, preprocess, train, evaluate) | [`src/diabetes_prediction/`](src/diabetes_prediction/) |
-| Trained ANN pipeline | [`final_report/results/proposed_mlp_pipeline.joblib`](final_report/results/proposed_mlp_pipeline.joblib) |
-| Interactive web application | [`demo/app.py`](demo/app.py), [`demo/index.html`](demo/index.html) |
-| Executed project notebook | [`notebooks/Diabetes_Prediction_ANN_Project_Notebook.ipynb`](notebooks/Diabetes_Prediction_ANN_Project_Notebook.ipynb) |
-| Unit tests (zero handling, no leakage) | [`tests/`](tests/) |
-| Project report | [`final_report/Diabetes_Prediction_ANN_Project_Report.pdf`](final_report/Diabetes_Prediction_ANN_Project_Report.pdf) |
-| Presentation | [`final_report/Diabetes_Prediction_ANN_Project_Presentation.pptx`](final_report/Diabetes_Prediction_ANN_Project_Presentation.pptx) |
-| Local dataset | [`data/pima_indians_diabetes.csv`](data/pima_indians_diabetes.csv) |
+| Source (load, preprocess, train, evaluate) | [`src/diabetes_prediction/`](GlucoNet-Diabetes-ANN/src/diabetes_prediction/) |
+| Trained ANN pipeline | [`final_report/results/proposed_mlp_pipeline.joblib`](GlucoNet-Diabetes-ANN/final_report/results/proposed_mlp_pipeline.joblib) |
+| Interactive web application | [`demo/app.py`](GlucoNet-Diabetes-ANN/demo/app.py), [`demo/index.html`](GlucoNet-Diabetes-ANN/demo/index.html) |
+| Executed project notebook | [`notebooks/Diabetes_Prediction_ANN_Project_Notebook.ipynb`](GlucoNet-Diabetes-ANN/notebooks/Diabetes_Prediction_ANN_Project_Notebook.ipynb) |
+| Unit tests (zero handling, no leakage) | [`tests/`](GlucoNet-Diabetes-ANN/tests/) |
+| Project report | [`final_report/Diabetes_Prediction_ANN_Project_Report.pdf`](GlucoNet-Diabetes-ANN/final_report/Diabetes_Prediction_ANN_Project_Report.pdf) |
+| Presentation | [`final_report/Diabetes_Prediction_ANN_Project_Presentation.pptx`](GlucoNet-Diabetes-ANN/final_report/Diabetes_Prediction_ANN_Project_Presentation.pptx) |
+| Local dataset | [`data/pima_indians_diabetes.csv`](GlucoNet-Diabetes-ANN/data/pima_indians_diabetes.csv) |
 
 ```text
 GlucoNet-Diabetes-ANN/
@@ -86,6 +86,7 @@ GlucoNet-Diabetes-ANN/
 Python 3.9 or newer. The CSV is already in `data/`; nothing is downloaded.
 
 ```bash
+cd GlucoNet-Diabetes-ANN
 python3 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 python -m pip install -r requirements.txt
@@ -116,4 +117,4 @@ PYTHONPATH=src python -m pytest -q
 
 Educational screening illustration only. The sample is adult women from one community, examined decades ago. Do not apply the score to men, children, or other populations, and do not use it for treatment decisions. A physician and a diagnostic test (fasting glucose, OGTT, or HbA1c) remain the clinical standard.
 
-MIT License. See [`LICENSE`](LICENSE).
+MIT License. See [`LICENSE`](GlucoNet-Diabetes-ANN/LICENSE).
